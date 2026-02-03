@@ -1,0 +1,12 @@
+package com.gateway.filter;
+
+import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFactory;
+
+public class RateLimiterFilter extends AbstractGatewayFilterFactory<Config.class>{
+	
+	public static class Config
+	{
+		
+	}
+
+}

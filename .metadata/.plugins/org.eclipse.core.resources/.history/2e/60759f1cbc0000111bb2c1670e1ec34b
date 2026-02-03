@@ -1,0 +1,34 @@
+package com.restaurent.dto;
+
+import java.sql.Date;
+
+public class OrderResponseDTO {
+
+    private String orderId;
+    private String name;
+    private int qty;
+    private double price;
+    private Date orderDate;
+    private String status;
+    private int estimateDeliveryWindow;
+    
+	public OrderResponseDTO() {
+	
+	}
+
+	public OrderResponseDTO(String orderId, String name, int qty, double price, Date orderDate, String status,
+			int estimateDeliveryWindow) {
+		super();
+		this.orderId = orderId;
+		this.name = name;
+		this.qty = qty;
+		this.price = price;
+		this.orderDate = orderDate;
+		this.status = status;
+		this.estimateDeliveryWindow = estimateDeliveryWindow;
+	}
+	
+	
+    
+    
+}

@@ -1,0 +1,25 @@
+package com.gateway.filter;
+
+import org.springframework.cloud.gateway.filter.GatewayFilter;
+import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFactory;
+
+import com.gateway.filter.AuthenticationFilter.Config;
+
+public class RateLimiterFilter extends AbstractGatewayFilterFactory<RateLimiterFilter.Config>{
+	
+	public static class Config
+	{
+		
+	}
+
+	public RateLimiterFilter() {
+        super(Config.class);
+    }
+	
+	@Override
+	public GatewayFilter apply(Config config) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

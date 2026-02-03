@@ -1,0 +1,5 @@
+package com.swiggyapp.dto;
+
+public class CustomErrorResponse {
+
+}

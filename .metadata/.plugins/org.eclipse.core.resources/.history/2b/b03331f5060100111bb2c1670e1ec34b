@@ -1,0 +1,44 @@
+package com.gateway.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import redis.clients.jedis.Jedis;
+import org.springframework.stereotype.Service;
+
+import com.gateway.config.RateLimiterProperties;
+import com.gateway.config.RedisProperties;
+
+@Service
+public class RedisTokenBucketService {
+
+	@Autowired
+	private RateLimiterProperties rateLimiterProperties;
+	
+	@Autowired
+	private RedisProperties redisProperties;
+	
+	public boolean consumeToken(String clientId)
+	{
+		String tokenKey = "rate_limiter:tokens:" + clientId;
+		String lastRefillKey = "rate_limiter:last_refill:" + clientId;
+		//redis.clients.jedis.Jedis resource = redisProperties.getjedisPool().getResource();
+		
+		try(Jedis jedis = redisProperties.getjedisPool().getResource())
+		{
+			long now = System.currentTimeMillis();
+			
+			//Step 1: Refill the token
+			String lastRefillTime=jedis.get(lastRefillKey);
+			
+			if(lastRefillTime==null)
+			{
+				// First time: initialize bucket
+				jedis.set(tokenKey, String.valueOf(rateLimiterProperties.getCapacity()));
+				jedis.set(lastRefillKey, String.valueOf(now));
+			}
+			else
+			{
+				
+			}
+		}
+	}
+}

@@ -1,0 +1,5 @@
+package com.swiggyapp.client;
+
+public class RestaurantServiceClient {
+
+}

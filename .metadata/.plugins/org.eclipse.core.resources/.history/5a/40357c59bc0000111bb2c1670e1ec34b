@@ -1,0 +1,5 @@
+package com.restaurent.controller;
+
+public class RestaurantController {
+
+}

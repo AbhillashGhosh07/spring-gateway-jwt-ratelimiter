@@ -1,0 +1,5 @@
+package com.restaurent.advice;
+
+public class RestaurantServiceGlobalExceptionHandler {
+
+}

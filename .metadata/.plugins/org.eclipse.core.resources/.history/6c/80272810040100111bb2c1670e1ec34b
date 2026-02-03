@@ -1,0 +1,10 @@
+package com.gateway.service;
+
+public class RedisTokenBucketService {
+
+	public boolean consumeToken(String clientId)
+	{
+		String tokenKey = "rate_limiter:tokens:" + clientId;
+		String lastRefillKey = "rate_limiter:last_refill:" + clientId;
+	}
+}

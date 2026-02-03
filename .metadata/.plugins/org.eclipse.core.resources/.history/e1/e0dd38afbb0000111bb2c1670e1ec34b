@@ -1,0 +1,5 @@
+package com.restaurent.dao;
+
+public class RestaurantOrderDAO {
+
+}

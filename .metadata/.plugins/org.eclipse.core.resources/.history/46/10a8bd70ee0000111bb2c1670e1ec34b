@@ -1,0 +1,5 @@
+package com.swiggyapp.exception;
+
+public class SwiggyServiceException {
+
+}
